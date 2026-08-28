@@ -121,6 +121,14 @@ Drive your dropdown options dynamically from the `Lookup` tab. By mapping depend
 | **SupervisedBy** | `Lookup` | `Supervisor` | `ManagedBy` | `Manager` |
 | **AssistedBy** | `Lookup` | `Assistant` | `ManagedBy,SupervisedBy` | `Manager,Supervisor` |
 
+### 6. Conditional Editability
+Dynamically lock or unlock form fields based on user selections in other columns. This overrides the base `Editable` setting.
+
+| EditTriggerColumn | EditTriggerOperator | EditTriggerValue | EditableColumn |
+| :--- | :--- | :--- | :--- |
+| **Status** | `==` | `In Progress,Done` | `HoursSpent` |
+
+*In this example, the `HoursSpent` field is greyed out and locked. It instantly unlocks only when the user selects "In Progress" or "Done" from the Status dropdown.*
 ---
 
 ## 🔒 Security Notes
